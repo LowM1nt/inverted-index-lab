@@ -1,0 +1,1 @@
+{"description":"Laboratório de busca textual com índice invertido, pontuação TF-IDF e demonstração interativa.","engines":{"node":">=18"},"license":"MIT","name":"inverted-index-lab","private":true,"scripts":{"exemplo":"node examples/uso.js","test":"node --test"},"type":"module","version":"1.0.0"}

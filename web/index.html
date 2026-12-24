@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratório de Busca Textual com Índice Invertido</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="pagina">
+    <header class="topo">
+      <span class="selo"><span class="ponto"></span> Demonstração interativa</span>
+      <h1>Buscar sem ler todos os documentos</h1>
+      <p class="sub">O índice invertido guarda, para cada termo, a lista de documentos em que ele aparece. A consulta olha só para essas listas, ordena por relevância e explica a pontuação de cada resultado.</p>
+    </header>
+
+    <section class="cartao" aria-label="Simulador de busca textual">
+      <label class="rotulo" for="consulta">Consulta</label>
+      <div class="linha-busca">
+        <input id="consulta" type="search" value="mensagens fila" autocomplete="off" placeholder="Exemplo: indice invertido">
+        <select id="modo" aria-label="Modo de consulta">
+          <option value="ou" selected>Qualquer termo</option>
+          <option value="e">Todos os termos</option>
+        </select>
+        <button class="primario" id="buscar" type="button">Buscar</button>
+      </div>
+      <div class="atalhos" aria-label="Consultas de exemplo">
+        <button type="button" data-consulta="mensagens fila">mensagens fila</button>
+        <button type="button" data-consulta="indice">indice, sem acento</button>
+        <button type="button" data-consulta="tempo real">tempo real</button>
+        <button type="button" data-consulta="cache expiracao">cache expiração</button>
+        <button type="button" data-consulta="de a o que">só palavras vazias</button>
+      </div>
+      <p class="resumo" id="estatisticas"></p>
+      <div class="log" id="postagens" aria-live="polite"></div>
+      <div class="resultado" id="resultados" aria-live="polite"></div>
+    </section>
+
+    <section class="grade" aria-label="Como funciona">
+      <article class="cartao passo">
+        <span class="numero">1</span>
+        <h2>Normalizar e quebrar</h2>
+        <p>Acentos e caixa são removidos e o texto vira termos. Palavras vazias como "de" e "que" ficam fora do índice.</p>
+      </article>
+      <article class="cartao passo">
+        <span class="numero">2</span>
+        <h2>Inverter o índice</h2>
+        <p>Em vez de documento apontando para termos, cada termo aponta para os documentos em que aparece, com frequência e posições.</p>
+      </article>
+      <article class="cartao passo">
+        <span class="numero">3</span>
+        <h2>Pontuar com explicação</h2>
+        <p>Termo raro pesa mais que termo comum, repetir tem retorno decrescente e termo no título recebe reforço. Cada resultado mostra a conta.</p>
+      </article>
+    </section>
+
+    <footer class="rodape">
+      Projeto pessoal de estudo. Código e testes em
+      <a href="https://github.com/LowM1nt/inverted-index-lab">github.com/LowM1nt/inverted-index-lab</a>.
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
